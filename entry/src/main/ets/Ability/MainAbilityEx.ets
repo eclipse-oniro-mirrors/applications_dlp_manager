@@ -14,7 +14,8 @@
  */
 
 import UIExtensionContentSession from '@ohos.app.ability.UIExtensionContentSession';
-import UIExtensionAbility from '@ohos.app.ability.UIExtensionAbility';
+import UIExtensionAbility, { ConfigurationStrategy } from '@ohos.app.ability.UIExtensionAbility';
+import { ConfigurationConstant } from '@kit.AbilityKit';
 import dlpPermission from '@ohos.dlpPermission';
 import emitter from '@ohos.events.emitter';
 import Want from '@ohos.app.ability.Want';
@@ -56,6 +57,10 @@ export default class MainAbility extends UIExtensionAbility {
   private callerToken: number = 0;
   private dlpRpcProxy?: IdDlpRpcServiceProxy;
   private connectionNum: number = -1;
+
+  public onGetConfigurationStrategy = (): ConfigurationStrategy => {
+    return { brandColorStrategy: ConfigurationConstant.BrandColorStrategy.BRAND_COLOR_FOLLOW_UEC };
+  }
 
   connectDlpFileProcessAbility(want: Want, session: UIExtensionContentSession) {
     HiLog.info(TAG, `connectDlpFileProcessAbility`);

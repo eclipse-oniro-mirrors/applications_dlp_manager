@@ -38,7 +38,7 @@ struct EncryptingPanel {
               Text($r('app.string.header_title'))
                 .fontWeight(FontWeight.Bold)
                 .fontFamily($r('app.string.typeface'))
-                .fontColor($r('sys.color.ohos_id_color_text_primary'))
+                .fontColor($r('sys.color.font_primary'))
                 .fontSize($r('sys.float.ohos_id_text_size_dialog_tittle'))
                 .width(Constants.HEADER_TEXT_WIDTH)
                 .align(Alignment.Start)
@@ -51,12 +51,12 @@ struct EncryptingPanel {
             })
             Column() {
               LoadingProgress()
-                .color($r('sys.color.ohos_id_color_progress'))
+                .color($r('sys.color.icon_secondary'))
                 .height(Constants.ENCRYPTION_LOADING_ICON_HEIGHT)
                 .width(Constants.ENCRYPTION_LOADING_ICON_HEIGHT)
               Text(this.loadingText())
                 .fontSize($r('sys.float.ohos_id_text_size_body2'))
-                .fontColor($r('sys.color.ohos_id_color_text_secondary'))
+                .fontColor($r('sys.color.font_secondary'))
             }
             .height(Constants.ENCRYPTION_LOADING_CONTENT_HEIGHT)
             .alignItems(HorizontalAlign.Center)

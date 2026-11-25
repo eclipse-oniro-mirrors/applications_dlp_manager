@@ -15,11 +15,12 @@
 
 import ActionExtensionAbility from '@ohos.app.ability.ActionExtensionAbility';
 import { Configuration } from '@ohos.app.ability.Configuration';
+import { ConfigurationConstant, EnvironmentCallback } from '@kit.AbilityKit';
+import { ConfigurationStrategy } from '@ohos.app.ability.UIExtensionAbility';
 import Constants from '../common/constants/constant';
 import emitter from '@ohos.events.emitter';
 import EncryptSharingHelper from '../component/helper/EncryptSharingHelper';
 import { EncryptSharingShowCodeEnum, EncryptSharingTerminateCode } from '../common/enum/EncryptSharingShowCodeEnum';
-import { EnvironmentCallback } from '@kit.AbilityKit';
 import { getDLPInfo, logErrorShowToast } from '../utils/utils';
 import { HiLog } from '../common/base/HiLog';
 import UIExtensionContentSession from '@ohos.app.ability.UIExtensionContentSession';
@@ -38,6 +39,10 @@ interface encryptedSharingParams {
 export default class EncryptedSharingAbility extends ActionExtensionAbility {
   private callbackId: number = 0;
   private inputUriArray: string[] = [];
+
+  public onGetConfigurationStrategy = (): ConfigurationStrategy => {
+    return { brandColorStrategy: ConfigurationConstant.BrandColorStrategy.BRAND_COLOR_FOLLOW_UEC };
+  }
 
   onForeground(): void {
     HiLog.info(TAG, 'EncryptedSharingAbility onForeground.');

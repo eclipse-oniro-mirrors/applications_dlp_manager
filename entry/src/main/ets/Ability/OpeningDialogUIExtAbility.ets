@@ -14,7 +14,8 @@
  */
 
 import UIExtensionContentSession from '@ohos.app.ability.UIExtensionContentSession';
-import UIExtensionAbility from '@ohos.app.ability.UIExtensionAbility';
+import UIExtensionAbility, { ConfigurationStrategy } from '@ohos.app.ability.UIExtensionAbility';
+import { ConfigurationConstant } from '@kit.AbilityKit';
 import { HiLog } from '../common/base/HiLog';
 import Constants from '../common/constants/constant';
 import Want from '@ohos.app.ability.Want';
@@ -24,6 +25,10 @@ import CommonEventManager from '../manager/CommonEventManager';
 const TAG = 'OpeningDialogUIExt';
 
 export default class OpeningDialogUIExtAbility extends UIExtensionAbility {
+  public onGetConfigurationStrategy = (): ConfigurationStrategy => {
+    return { brandColorStrategy: ConfigurationConstant.BrandColorStrategy.BRAND_COLOR_FOLLOW_UEC };
+  }
+
   async onSessionCreate(want: Want, session: UIExtensionContentSession): Promise<void> {
     HiLog.info(TAG, 'OpeningDialogUIExtAbility onSessionCreate start');
     try {

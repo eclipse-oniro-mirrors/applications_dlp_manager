@@ -52,7 +52,7 @@ struct DlpAlertDialog {
             .lineHeight(Constants.DA_TEXT_LINE_HEIGHT)
             .width(Constants.DU_WIDTH_FULL)
             .fontSize($r('sys.float.ohos_id_text_size_dialog_tittle'))
-            .fontColor($r('sys.color.ohos_id_color_text_primary'))
+            .fontColor($r('sys.color.font_primary'))
             .fontWeight(FontWeight.Bold)
             .align(Alignment.Start)
         }
@@ -66,7 +66,7 @@ struct DlpAlertDialog {
       Row() {
         Text(this.message)
           .fontSize($r('sys.float.ohos_id_text_size_body1'))
-          .fontColor($r('sys.color.ohos_id_color_text_primary'))
+          .fontColor($r('sys.color.font_primary'))
           .fontWeight(FontWeight.Regular)
           .textAlign(TextAlign.Start)
       }
@@ -81,11 +81,11 @@ struct DlpAlertDialog {
 
       Flex({ direction: FlexDirection.Row }) {
         Button(this.cancel ? this.cancel : $r('app.string.da_button'), { type: ButtonType.Capsule, stateEffect: true })
-          .backgroundColor($r('sys.color.ohos_id_color_button_normal'))
+          .backgroundColor($r('sys.color.comp_background_tertiary'))
           .systemMaterial(DLPMaterialUtil.getMaterial(MaterialType.BUTTON))
           .width(this.ok ? Constants.HEADER_TEXT_WIDTH : Constants.ENCRYPTION_MESSAGE_DIALOG_BUTTON)
           .focusable(false)
-          .fontColor($r('sys.color.ohos_id_color_text_primary_activated'))
+          .fontColor($r('sys.color.font_emphasize'))
           .controlSize(ControlSize.NORMAL)
           .onClick(async (event) => {
             this.controller?.close()

@@ -155,7 +155,7 @@ struct DlpDialog {
       Text($r('app.string.header_title_readonly_tips'))
         .fontFamily('HarmonyHeiTi')
         .fontSize($r('sys.float.ohos_id_text_size_body2'))
-        .fontColor($r('sys.color.ohos_id_color_text_primary'))
+        .fontColor($r('sys.color.font_primary'))
     }
     .width(Constants.HEADER_COLUMN_MESSAGE_TIPS)
     .padding({
@@ -171,7 +171,7 @@ struct DlpDialog {
     Row() {
       Text($r('app.string.header_title_edit_tips'))
         .fontSize($r('sys.float.ohos_id_text_size_body2'))
-        .fontColor($r('sys.color.ohos_id_color_text_primary'))
+        .fontColor($r('sys.color.font_primary'))
     }
     .width(Constants.HEADER_COLUMN_MESSAGE_TIPS)
     .padding({
@@ -787,7 +787,7 @@ struct DlpDialog {
             Text($r('app.string.header_title'))
               .fontWeight(FontWeight.Bold)
               .fontFamily($r('app.string.typeface'))
-              .fontColor($r('sys.color.ohos_id_color_text_primary'))
+              .fontColor($r('sys.color.font_primary'))
               .fontSize($r('sys.float.ohos_id_text_size_dialog_tittle'))
               .width(Constants.HEADER_TEXT_WIDTH)
               .align(Alignment.Start)
@@ -805,7 +805,7 @@ struct DlpDialog {
               Row() {
                 Text($r('app.string.header_title_list'))
                   .fontWeight(FontWeight.Regular)
-                  .fontColor($r('sys.color.ohos_id_color_text_secondary'))
+                  .fontColor($r('sys.color.font_secondary'))
                   .fontSize($r('sys.float.ohos_id_text_size_body1'))
                   .width(Constants.HEADER_TEXT_WIDTH)
                   .align(Alignment.Start)
@@ -816,7 +816,7 @@ struct DlpDialog {
               Row() {
                 Text($r('app.string.header_title_readonly'))
                   .fontWeight(FontWeight.Medium)
-                  .fontColor($r('sys.color.ohos_id_color_text_primary'))
+                  .fontColor($r('sys.color.font_primary'))
                   .fontSize($r('sys.float.ohos_id_text_size_body1'))
                 SymbolGlyph($r('sys.symbol.info_circle'))
                   .fontSize(`${Constants.FOOTER_ROW_PAD_RIGHT}vp`)
@@ -870,7 +870,7 @@ struct DlpDialog {
               Row() {
                 Text($r('app.string.header_title_edit'))
                   .fontWeight(FontWeight.Medium)
-                  .fontColor($r('sys.color.ohos_id_color_text_primary'))
+                  .fontColor($r('sys.color.font_primary'))
                   .fontSize($r('sys.float.ohos_id_text_size_body1'))
                 SymbolGlyph($r('sys.symbol.info_circle'))
                   .fontSize(`${Constants.FOOTER_ROW_PAD_RIGHT}vp`)
@@ -924,7 +924,7 @@ struct DlpDialog {
               Row() {
                 Text($r('app.string.Document_valid_until'))
                   .fontWeight(FontWeight.Medium)
-                  .fontColor($r('sys.color.ohos_id_color_text_primary'))
+                  .fontColor($r('sys.color.font_primary'))
                   .fontSize($r('sys.float.ohos_id_text_size_body1'))
                 Blank()
                 if (this.selectedIndex === 1) {
@@ -935,7 +935,7 @@ struct DlpDialog {
                   Row() {
                     SymbolGlyph($r('sys.symbol.arrowtriangle_down_fill'))
                       .fontSize(`${Constants.VALIDITY_IMAGE_WIDTH}vp`)
-                      .fontColor([$r('sys.color.ohos_id_color_tertiary')])
+                      .fontColor([$r('sys.color.icon_tertiary')])
                   }
                   .height(Constants.VALIDITY_IMAGE_HEIGHT)
                   .padding({
@@ -971,11 +971,11 @@ struct DlpDialog {
 
           Flex({ direction: FlexDirection.Row }) {
             Button($r('app.string.ban'), { type: ButtonType.Capsule, stateEffect: true })
-              .backgroundColor($r('sys.color.ohos_id_color_button_normal'))
+              .backgroundColor($r('sys.color.comp_background_tertiary'))
               .systemMaterial(DLPMaterialUtil.getMaterial(MaterialType.BUTTON))
               .width(Constants.HEADER_TEXT_WIDTH)
               .focusable(true)
-              .fontColor($r('sys.color.ohos_id_color_text_primary_activated'))
+              .fontColor($r('sys.color.font_emphasize'))
               .controlSize(ControlSize.NORMAL)
               .onClick(async (event) => {
                 if (this.isDlpFile && !(GlobalContext.load('requestIsFromSandBox') as boolean)) {
@@ -1012,11 +1012,11 @@ struct DlpDialog {
                   Constants.ENCRYPTION_PROTECTION_BUTTON_MARGIN : Constants.ADD_STAFF_ITEM_MARGIN_LEFT,
               })
             Button($r('app.string.sure'), { type: ButtonType.Capsule, stateEffect: true })
-              .backgroundColor($r('sys.color.ohos_id_color_button_normal'))
+              .backgroundColor($r('sys.color.comp_background_tertiary'))
               .systemMaterial(DLPMaterialUtil.getMaterial(MaterialType.BUTTON))
               .width(Constants.HEADER_TEXT_WIDTH)
               .focusable(true)
-              .fontColor($r('sys.color.ohos_id_color_text_primary_activated'))
+              .fontColor($r('sys.color.font_emphasize'))
               .enabled(
                 this.isAccountCheckSuccess &&
                   (this.staffDataArrayReadOnly.length > 0 ||

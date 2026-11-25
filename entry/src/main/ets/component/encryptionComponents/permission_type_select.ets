@@ -102,11 +102,11 @@ struct permissionTypeSelect {
       }
       .fontSize($r('sys.float.ohos_id_text_size_body2'))
       .fontWeight(FontWeight.Medium)
-      .fontColor($r('sys.color.ohos_id_color_text_secondary'));
+      .fontColor($r('sys.color.font_secondary'));
 
       SymbolGlyph($r('sys.symbol.arrowtriangle_down_fill'))
         .fontSize(`${Constants.VALIDITY_IMAGE_WIDTH}vp`)
-        .fontColor([$r('sys.color.ohos_id_color_tertiary')])
+        .fontColor([$r('sys.color.icon_tertiary')])
         .margin({
           left: Constants.VALIDITY_IMAGE_PADDING_LEFT,
           right: Constants.VALIDITY_IMAGE_PADDING_RIGHT
@@ -168,11 +168,11 @@ struct validDateTypeMenu {
       Text(this.validDateTypes[this.isValidSelectedIndex(this.selectedIndex) ? this.selectedIndex : 0].value)
         .fontSize($r('sys.float.ohos_id_text_size_body2'))
         .fontWeight(FontWeight.Medium)
-        .fontColor($r('sys.color.ohos_id_color_text_secondary'));
+        .fontColor($r('sys.color.font_secondary'));
 
       SymbolGlyph($r('sys.symbol.arrowtriangle_down_fill'))
         .fontSize(`${Constants.VALIDITY_IMAGE_WIDTH}vp`)
-        .fontColor([$r('sys.color.ohos_id_color_tertiary')])
+        .fontColor([$r('sys.color.icon_tertiary')])
         .margin({
           left: Constants.VALIDITY_IMAGE_PADDING_LEFT,
           right: Constants.VALIDITY_IMAGE_PADDING_RIGHT
