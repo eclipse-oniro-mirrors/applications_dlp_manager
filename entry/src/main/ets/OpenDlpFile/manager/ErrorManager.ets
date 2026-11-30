@@ -20,6 +20,8 @@ import { BusinessError } from '@ohos.base';
 import { HiLog } from '../../common/base/HiLog';
 import Constants from '../../common/constants/constant';
 import { OpenDlpFileError } from '../common/OpenDlpFileError/OpenDlpFileError';
+import { EMPTY_LOGIN_STRINGS, LoginDialogStrings, PrivacyCheckProxy } from '../../rpc/PrivacyCheck/PrivacyCheckProxy';
+import Want from '@ohos.app.ability.Want';
 
 const TAG: string = 'ErrorManager';
 
@@ -27,10 +29,21 @@ abstract class ErrorManager {
   public abstract handle(error: BusinessError): Promise<void>;
 }
 
+const LOGIN_RELATED_CODES: Set<number> = new Set<number>([
+  Constants.ERR_JS_ACCOUNT_NOT_LOGIN,
+  Constants.ERR_JS_APP_NO_ACCOUNT_ERROR,
+  Constants.ERR_JS_ACCOUNT_NOT_FOUND,
+  Constants.ERR_JS_GET_ACCOUNT_ERROR,
+  Constants.ERR_JS_DOMAIN_NO_ACCOUNT,
+]);
+
 class PhoneManager extends ErrorManager {
   private async requestPhoneDialog(context: common.ServiceExtensionContext, error: BusinessError) {
     let code = error.code;
     let message = error.message;
+    const loginStrings: LoginDialogStrings = LOGIN_RELATED_CODES.has(code)
+      ? await PrivacyCheckProxy.getLoginDialogStrings(context)
+      : EMPTY_LOGIN_STRINGS;
     let uiExtWant: Want = {
       bundleName: Constants.DLP_MANAGER_BUNDLE_NAME,
       abilityName: 'PhoneDialogUIExtAbility',
@@ -39,6 +52,9 @@ class PhoneManager extends ErrorManager {
         'ability.want.params.uiExtensionType': 'sys/commonUI',
         'errorCode': code,
         'errorMessage': message,
+        'loginTitle': loginStrings.title,
+        'loginAction': loginStrings.action,
+        'loginContent': loginStrings.content,
       }
     };
     try {

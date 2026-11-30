@@ -296,6 +296,8 @@ export default class Constants {
   public static readonly ERR_JS_USER_NO_PERMISSION_2C: number = -13;
   public static readonly ERR_JS_DOMAIN_NO_ACCOUNT: number = -14;
   public static readonly ERR_JS_INSTALL_SANDBOX_ERROR: number = -15;
+  public static readonly ERR_CODE_PRIVACY_NOT_AGREED: number = -16;
+  public static readonly ERR_CODE_REGION_NOT_SUPPORTED: number = -17;
 
   public static readonly COMMAND_SEARCH_USER_INFO = 1;
   public static readonly COMMAND_GET_ACCOUNT_INFO = 2;
@@ -409,4 +411,23 @@ export default class Constants {
   public static DLP_HAP_TOKEN_FLAG_COMPARE = 0;
 
   public static readonly AREA_CODE_CHINA = 1;
+
+  public static readonly DLP_CREDMGR_PRIVACY_CHECK_ABILITY_NAME = 'PrivacyCheckServiceAbility';
+  public static readonly DLP_CREDMGR_PRIVACY_CHECK_ABILITY_NAME_UI = 'PrivacyStatementUIAbility';
+  public static readonly DLP_CREDMGR_PRIVACY_CHECK_INTERFACE_TOKEN = 'OHOS.Security.PrivacyCheckServiceAbility';
+  public static readonly COMMAND_CHECK_PRIVACY_STATEMENT = 1;
+  public static readonly COMMAND_GET_LOGIN_DIALOG_STRINGS = 2;
+  public static readonly COMMAND_AGREE_PRIVACY_STATEMENT = 3;
+  public static readonly COMMAND_REGISTER_PRIVACY_CALLBACK = 4;
+  public static readonly COMMAND_REJECT_PRIVACY_STATEMENT = 5;
+  public static readonly COMMAND_CHECK_REGION = 6;
+  public static readonly COMMAND_ON_PRIVACY_AGREED = 1;
+  public static readonly COMMAND_ON_PRIVACY_REJECTED = 2;
+  public static readonly PRIVACY_RESULT_AGREED = 0;
+  public static readonly PRIVACY_RESULT_REJECTED = 1;
+  public static readonly PRIVACY_RESULT_TIMEOUT = 2;
+  public static readonly PRIVACY_SESSION_ID_KEY = 'privacySessionId';
+  public static readonly PRIVACY_PREF_NAME = 'dlp_privacy_statement';
+  public static readonly PRIVACY_PREF_KEY_AGREED = 'has_agreed_privacy_statement';
+
 }
