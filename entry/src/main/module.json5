@@ -64,6 +64,17 @@
         "exported": false
       },
       {
+        "name": "PrivacyGateServiceAbility",
+        "srcEntry": "./ets/Ability/PrivacyGateServiceAbility.ets",
+        "icon": "$media:icon",
+        "description": "PrivacyGateServiceAbility",
+        "type": "service",
+        "exported": true,
+        "permissions": [
+          "ohos.permission.START_ABILITIES_FROM_BACKGROUND"
+        ]
+      },
+      {
         "name": "DataAbility",
         "srcEntry": "./ets/Ability/DataAbility.ets",
         "icon": "$media:icon",

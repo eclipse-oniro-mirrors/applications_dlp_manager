@@ -144,13 +144,19 @@ struct Index {
 
   aboutToAppear() {
     HiLog.info(TAG, 'PhoneDialog aboutToAppear');
-    let str = this.getExternalResourceString(Constants.DLP_CREDMGR_BUNDLE_NAME, 'entry', 'encrypt_page_login_title');
+    let titleParam = this.want?.parameters?.loginTitle as string | undefined;
+    let actionParam = this.want?.parameters?.loginAction as string | undefined;
+    let contentParam = this.want?.parameters?.loginContent as string | undefined;
+    let str = titleParam && titleParam.length > 0 ? titleParam :
+      this.getExternalResourceString(Constants.DLP_CREDMGR_BUNDLE_NAME, 'entry', 'encrypt_page_login_title');
     this.loginDialogTitle = str.length > 0 ? str : '';
-    str = this.getExternalResourceString(Constants.DLP_CREDMGR_BUNDLE_NAME, 'entry', 'encrypt_page_login_action');
+    str = actionParam && actionParam.length > 0 ? actionParam :
+      this.getExternalResourceString(Constants.DLP_CREDMGR_BUNDLE_NAME, 'entry', 'encrypt_page_login_action');
     this.loginButtonContent = str.length > 0 ? str : '';
-    str = this.getExternalResourceString(Constants.DLP_CREDMGR_BUNDLE_NAME, 'entry', 'view_file_verify_account');
+    str = contentParam && contentParam.length > 0 ? contentParam :
+      this.getExternalResourceString(Constants.DLP_CREDMGR_BUNDLE_NAME, 'entry', 'view_file_verify_account');
     this.loginContent = str.length > 0 ? str : '';
-    this.showErrorDialog(); 
+    this.showErrorDialog();
   }
 
   aboutToDisappear() {

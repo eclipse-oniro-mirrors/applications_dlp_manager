@@ -36,6 +36,9 @@ import TerminateManager from '../manager/TerminateManager';
 import { dlpPermission } from '@kit.DataProtectionKit';
 import CredConnectService from '../../rpc/CredConnectService';
 import FileUtils from '../../utils/FileUtils';
+import { PrivacyCheckHelper } from '../../utils/PrivacyCheckHelper';
+import { PrivacyCheckProxy } from '../../rpc/PrivacyCheck/PrivacyCheckProxy';
+import { DeliverUtil } from '../../utils/DeliverUtil';
 
 const TAG: string = 'OpenDlpFileProcessor';
 const COMMON_ENTERPRISE_EVENT: string = 'usual.event.ENTERPRISE_OPEN_DLP_RESULT';
@@ -90,6 +93,16 @@ export class OpenDlpFileProcessor {
       return ResultMsg.buildResult(accountHandleResult.errcode, accountHandleResult.errmsg, decryptContent);
     }
 
+    const gateResult: Result<void> | null = await this.checkRegionAndPrivacy(want, context);
+    if (gateResult) {
+      return ResultMsg.buildMsg(gateResult.errcode, gateResult.errmsg);
+    }
+
+    return await this.decryptAndStartSandbox(decryptContent, context, startId);
+  }
+
+  private async decryptAndStartSandbox(decryptContent: DecryptContent, context: common.ServiceExtensionContext,
+    startId: number): Promise<Result<DecryptContent>> {
     // 5. decrypt and install sandbox
     const decryptResult = await this.decryptAndInstall(decryptContent, context, startId);
     if (decryptResult.errcode !== Constants.ERR_CODE_SUCCESS) {
@@ -106,6 +119,26 @@ export class OpenDlpFileProcessor {
     }
 
     return ResultMsg.buildSuccess(decryptContent);
+  }
+
+  private async checkRegionAndPrivacy(want: Want,
+    context: common.ServiceExtensionContext): Promise<Result<void> | null> {
+    const callerBundleName: string = FileUtils.getParamOrDefault(want?.parameters ?? undefined,
+      Constants.PARAMS_CALLER_BUNDLE_NAME, 'unknown');
+    if (DeliverUtil.isOverseaVersion()) {
+      const regionRet = await PrivacyCheckProxy.checkRegionSupported(context);
+      if (!regionRet.supported) {
+        HiLog.error(TAG, 'region not Supported, abort open dlp file.');
+        await OpenDlpFileProcessor.showRegionUnsupportedUI(context, callerBundleName, 'open', regionRet.area);
+        return ResultMsg.buildMsg(Constants.ERR_CODE_REGION_NOT_SUPPORTED, 'region not supported');
+      }
+    }
+    const privacyAgreed = await PrivacyCheckHelper.ensureAgreed(context, callerBundleName, 'open');
+    if (!privacyAgreed) {
+      HiLog.error(TAG, 'privacy statement not agreed, abort open dlp file.');
+      return ResultMsg.buildMsg(Constants.ERR_CODE_PRIVACY_NOT_AGREED, 'privacy statement not agreed');
+    }
+    return null;
   }
 
   private async parseFile(openDlpFileData: OpenDlpFileData, context: common.ServiceExtensionContext,
@@ -194,7 +227,7 @@ export class OpenDlpFileProcessor {
       clearDlpInfoByError(decryptContent);
       this.sendDlpFileOpenFault(error, decryptContent);
     }
-    if (decryptContent?.fileMetaInfo.accountType == ENTERPRISE_ACCOUNT) {
+    if (decryptContent?.fileMetaInfo.accountType === ENTERPRISE_ACCOUNT) {
       let options: commonEventManager.CommonEventPublishData = {
         bundleName: 'com.asiainfo_sec.aisedr_hm',
         code: 1,
@@ -258,6 +291,29 @@ export class OpenDlpFileProcessor {
       err.message = Constants.NO_PERMISSION_OR_EXPIRATION;
     }
     DlpFileOpenReport.sendDlpFileOpenFault(err.code, decryptContent, err);
+  }
+
+  private static async showRegionUnsupportedUI(context: common.ServiceExtensionContext,
+    src: string, bizScene: string, area: string): Promise<void> {
+    const want: Want = {
+      bundleName: Constants.DLP_CREDMGR_BUNDLE_NAME,
+      moduleName: 'entry',
+      abilityName: Constants.DLP_CREDMGR_PRIVACY_CHECK_ABILITY_NAME_UI,
+      parameters: {
+        'ability.want.params.uiExtensionType': 'sys/commonUI',
+        'scene': 'regionUnsupported',
+        'bizScene': bizScene,
+        'src': src,
+        'area': area
+      }
+    };
+    try {
+      HiLog.info(TAG, 'showRegionUnsupportedUI requestModalUIExtension start.');
+      await context.requestModalUIExtension(want);
+      HiLog.info(TAG, 'showRegionUnsupportedUI resolved.');
+    } catch (error) {
+      HiLog.wrapError(TAG, error, 'showRegionUnsupportedUI requestModalUIExtension failed.');
+    }
   }
 }
 
