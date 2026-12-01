@@ -91,7 +91,7 @@ struct Index {
       this.cancel = errInfo.cancel;
       this.buttonOptions = [{
         value: this.cancel ? this.cancel : $r('app.string.da_button'),
-        background: $r('sys.color.ohos_id_color_button_normal'), action: () => {
+        background: $r('sys.color.comp_background_tertiary'), action: () => {
           abilityResult.resultCode = 0;
           const ctx: common.UIAbilityContext | undefined =
             this.getUIContext().getHostContext() as common.UIAbilityContext;
@@ -160,17 +160,18 @@ struct Index {
     this.actionButton = errInfo.ok;
     this.buttonOptions = [{
       value: this.cancel ? this.cancel : $r('app.string.da_button'),
-      background: $r('sys.color.ohos_id_color_button_normal'), action: () => {
+      background: $r('sys.color.comp_background_tertiary'), action: () => {
         abilityResult.resultCode = 0;
         const ctx: common.UIExtensionContext | undefined =
           this.getUIContext().getHostContext() as common.UIExtensionContext;
         this.terminateDialog(ctx, abilityResult);
-      }
+      },
+      fontColor: $r('sys.color.font_emphasize')
     }];
     if (errInfo.ok) {
       this.buttonOptions.push({
         value: this.actionButton,
-        background: $r('sys.color.ohos_id_color_text_primary_activated'),
+        background: $r('sys.color.font_emphasize'),
         fontColor: $r('sys.color.font_on_primary'),
         action: () => {
           if ([Constants.ERR_JS_ACCOUNT_NOT_LOGIN].includes(messageCode)) {

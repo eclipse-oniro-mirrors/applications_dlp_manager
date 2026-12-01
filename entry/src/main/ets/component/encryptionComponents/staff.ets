@@ -29,7 +29,7 @@ const TAG = 'staff';
 @Extend(Text)
 function tipsTextStyle() {
   .fontSize($r('sys.float.ohos_id_text_size_body2'))
-  .fontColor($r('sys.color.ohos_id_color_text_primary'))
+  .fontColor($r('sys.color.font_primary'))
   .textOverflow({
     overflow: TextOverflow.Ellipsis
   })
@@ -194,7 +194,7 @@ struct staffItem {
     })
     .height(Constants.ENCRYPTION_ADD_STAFF_HEIGHT)
     .alignItems(VerticalAlign.Center)
-    .backgroundColor(this.isActive && this.handlePopupTips ? '#1A0A59F7' : $r('sys.color.ohos_id_color_button_normal'))
+    .backgroundColor(this.isActive && this.handlePopupTips ? '#1A0A59F7' : $r('sys.color.comp_background_tertiary'))
     .borderRadius(Constants.ENCRYPTION_SUCCESS_CHANGE_TOP)
     .padding(
       {

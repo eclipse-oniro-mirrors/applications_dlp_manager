@@ -37,7 +37,7 @@ const TAG = 'AddStaff';
 function inputMessageText() {
   .fontSize($r('sys.float.ohos_id_text_size_body3'))
   .lineHeight(Constants.PP_TEXT_LINE_HEIGHT2)
-  .fontColor($r('sys.color.ohos_id_color_handup'))
+  .fontColor($r('sys.color.warning'))
   .fontWeight(FontWeight.Medium)
   .margin({ top: Constants.ENCRYPTION_ADD_STAFF_BORDER_MARGIN_TOP })
   .textAlign(TextAlign.Start)
@@ -224,7 +224,7 @@ struct AddStaff {
       textStyle: {
         fontSize: $r('sys.float.ohos_id_text_size_body1'),
         fontColor: this.showFlag ?
-          $r('sys.color.ohos_id_color_handup') : $r('sys.color.ohos_id_color_text_primary')
+          $r('sys.color.warning') : $r('sys.color.font_primary')
       }
     });
   }
@@ -267,7 +267,7 @@ struct AddStaff {
           .placeholder(!this.staffArray.length ? ($r('app.string.enter_a_complete_work_ID')) : '',
             {
               font: { size: $r('sys.float.ohos_id_text_size_body1') },
-              fontColor: $r('sys.color.ohos_id_color_text_hint')
+              fontColor: $r('sys.color.font_secondary')
             })
           .flexGrow(Constants.ENCRYPTION_ADD_STAFF_FLEX_GROW)
           .backgroundColor($r('sys.color.ohos_id_color_dialog_bg'))
@@ -356,8 +356,8 @@ struct AddStaff {
         .strokeWidth(this.focusFlag ?
           px2vp(Constants.ENCRYPTION_ADD_STAFF_BORDER2) : px2vp(Constants.ENCRYPTION_ADD_STAFF_BORDER))
         .color((EncryptProtectionHelper.isShowErr(this.showCode, this.staffArrayLength))
-          ? $r('sys.color.ohos_id_color_handup') :
-          this.focusFlag ? $r('sys.color.ohos_id_color_primary') : $r('sys.color.ohos_id_color_list_separator'))
+          ? $r('sys.color.warning') :
+          this.focusFlag ? $r('sys.color.icon_primary') : $r('sys.color.comp_divider'))
         .opacity(this.focusFlag ? Constants.FOOTER_OPACITY_SEPC : Constants.FOOTER_OPACITY_ONE);
 
       Flex({ direction: FlexDirection.Row }) {
@@ -372,7 +372,7 @@ struct AddStaff {
             .fontSize($r('sys.float.ohos_id_text_size_body3'))
             .lineHeight(Constants.PP_TEXT_LINE_HEIGHT2)
             .fontColor(this.staffArrayLength
-              ? $r('sys.color.ohos_id_color_handup') : $r('sys.color.ohos_id_color_text_secondary'))
+              ? $r('sys.color.warning') : $r('sys.color.font_secondary'))
             .fontWeight(FontWeight.Medium)
             .margin({ top: Constants.ENCRYPTION_ADD_STAFF_BORDER_MARGIN_TOP })
             .textAlign(TextAlign.End)

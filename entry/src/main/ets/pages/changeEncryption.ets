@@ -68,7 +68,7 @@ let abilityResult: ability.AbilityResult = {
 
 @Extend(Text)
 function customizeText() {
-  .fontColor($r('sys.color.ohos_id_color_text_primary_activated'))
+  .fontColor($r('sys.color.font_emphasize'))
   .fontSize($r('sys.float.ohos_id_text_size_button2'))
   .fontWeight(FontWeight.Medium)
 }
@@ -129,7 +129,7 @@ struct changeEncryption {
       Text($r('app.string.header_title_readonly_tips'))
         .fontFamily('HarmonyHeiTi')
         .fontSize($r('sys.float.ohos_id_text_size_body2'))
-        .fontColor($r('sys.color.ohos_id_color_text_primary'))
+        .fontColor($r('sys.color.font_primary'))
     }
     .width(Constants.HEADER_COLUMN_MESSAGE_TIPS)
     .padding({
@@ -145,7 +145,7 @@ struct changeEncryption {
     Row() {
       Text($r('app.string.header_title_edit_tips'))
         .fontSize($r('sys.float.ohos_id_text_size_body2'))
-        .fontColor($r('sys.color.ohos_id_color_text_primary'))
+        .fontColor($r('sys.color.font_primary'))
     }
     .width(Constants.HEADER_COLUMN_MESSAGE_TIPS)
     .padding({
@@ -523,7 +523,7 @@ struct changeEncryption {
                   Text($r('app.string.header_title'))
                     .fontWeight(FontWeight.Bold)
                     .fontFamily($r('app.string.typeface'))
-                    .fontColor($r('sys.color.ohos_id_color_text_primary'))
+                    .fontColor($r('sys.color.font_primary'))
                     .fontSize($r('sys.float.ohos_id_text_size_dialog_tittle'))
                     .width(Constants.HEADER_TEXT_WIDTH)
                     .align(Alignment.Start)
@@ -541,7 +541,7 @@ struct changeEncryption {
                     Row() {
                       Text($r('app.string.permissions_are_restricted'))
                         .fontWeight(FontWeight.Regular)
-                        .fontColor($r('sys.color.ohos_id_color_text_secondary'))
+                        .fontColor($r('sys.color.font_secondary'))
                         .fontSize($r('sys.float.ohos_id_text_size_body1'))
                         .width(Constants.HEADER_TEXT_WIDTH)
                         .align(Alignment.Start)
@@ -554,17 +554,17 @@ struct changeEncryption {
                         Row() {
                           Text($r('app.string.header_title_readonly'))
                             .fontWeight(FontWeight.Medium)
-                            .fontColor($r('sys.color.ohos_id_color_text_primary'))
+                            .fontColor($r('sys.color.font_primary'))
                             .fontSize($r('sys.float.ohos_id_text_size_body2'))
                           Text(' : ')
                             .fontFamily($r('app.string.typeface'))
                             .fontWeight(FontWeight.Regular)
-                            .fontColor($r('sys.color.ohos_id_color_text_primary'))
+                            .fontColor($r('sys.color.font_primary'))
                             .fontSize($r('sys.float.ohos_id_text_size_body2'))
                           Text($r('app.string.PERMISSION_TYPE_SELECT_ALL'))
                             .fontFamily($r('app.string.typeface'))
                             .fontWeight(FontWeight.Regular)
-                            .fontColor($r('sys.color.ohos_id_color_text_primary'))
+                            .fontColor($r('sys.color.font_primary'))
                             .fontSize($r('sys.float.ohos_id_text_size_body2'))
                           SymbolGlyph($r('sys.symbol.info_circle'))
                             .fontSize(`${Constants.FOOTER_ROW_PAD_RIGHT}vp`)
@@ -603,12 +603,12 @@ struct changeEncryption {
                           Row() {
                             Text($r('app.string.header_title_readonly'))
                               .fontWeight(FontWeight.Medium)
-                              .fontColor($r('sys.color.ohos_id_color_text_primary'))
+                              .fontColor($r('sys.color.font_primary'))
                               .fontSize($r('sys.float.ohos_id_text_size_body2'))
                             Text(` (${this.staffDataArrayReadOnly['length']}):`)
                               .fontFamily($r('app.string.typeface'))
                               .fontWeight(FontWeight.Regular)
-                              .fontColor($r('sys.color.ohos_id_color_text_primary'))
+                              .fontColor($r('sys.color.font_primary'))
                               .fontSize($r('sys.float.ohos_id_text_size_body2'))
                             SymbolGlyph($r('sys.symbol.info_circle'))
                               .fontSize(`${Constants.FOOTER_ROW_PAD_RIGHT}vp`)
@@ -668,7 +668,7 @@ struct changeEncryption {
                                   }
                                   SymbolGlyph($r('sys.symbol.chevron_down'))
                                     .fontSize(`${Constants.PP_IMAGE_HEIGHT}vp`)
-                                    .fontColor([$r('sys.color.ohos_id_color_secondary')])
+                                    .fontColor([$r('sys.color.icon_secondary')])
                                     .rotate({
                                       angle: !this.readOnlyFlag ?
                                         Constants.PP_BUTTON_PAD : Constants.ENCRYPTION_SUCCESS_TRANSLATE
@@ -709,18 +709,18 @@ struct changeEncryption {
                         Row() {
                           Text($r('app.string.header_title_edit'))
                             .fontWeight(FontWeight.Medium)
-                            .fontColor($r('sys.color.ohos_id_color_text_primary'))
+                            .fontColor($r('sys.color.font_primary'))
                             .fontSize($r('sys.float.ohos_id_text_size_body2'))
                           Text(' : ')
                             .fontFamily($r('app.string.typeface'))
                             .fontWeight(FontWeight.Regular)
-                            .fontColor($r('sys.color.ohos_id_color_text_primary'))
+                            .fontColor($r('sys.color.font_primary'))
                             .fontSize($r('sys.float.ohos_id_text_size_body2'))
                           Text(this.selectedPermissionTypeEdit.data === 'all' ?
                             $r('app.string.PERMISSION_TYPE_SELECT_ALL') : $r('app.string.PERMISSION_TYPE_SELECT_SELF'))
                             .fontFamily($r('app.string.typeface'))
                             .fontWeight(FontWeight.Regular)
-                            .fontColor($r('sys.color.ohos_id_color_text_primary'))
+                            .fontColor($r('sys.color.font_primary'))
                             .fontSize($r('sys.float.ohos_id_text_size_body2'))
                           SymbolGlyph($r('sys.symbol.info_circle'))
                             .fontSize(`${Constants.FOOTER_ROW_PAD_RIGHT}vp`)
@@ -760,12 +760,12 @@ struct changeEncryption {
                           Row() {
                             Text($r('app.string.header_title_edit'))
                               .fontWeight(FontWeight.Medium)
-                              .fontColor($r('sys.color.ohos_id_color_text_primary'))
+                              .fontColor($r('sys.color.font_primary'))
                               .fontSize($r('sys.float.ohos_id_text_size_body2'))
                             Text(` (${this.staffDataArrayEdit['length']}):`)
                               .fontFamily($r('app.string.typeface'))
                               .fontWeight(FontWeight.Regular)
-                              .fontColor($r('sys.color.ohos_id_color_text_primary'))
+                              .fontColor($r('sys.color.font_primary'))
                               .fontSize($r('sys.float.ohos_id_text_size_body2'))
                             SymbolGlyph($r('sys.symbol.info_circle'))
                               .fontSize(`${Constants.FOOTER_ROW_PAD_RIGHT}vp`)
@@ -825,7 +825,7 @@ struct changeEncryption {
                                   }
                                   SymbolGlyph($r('sys.symbol.chevron_down'))
                                     .fontSize(`${Constants.PP_IMAGE_HEIGHT}vp`)
-                                    .fontColor([$r('sys.color.ohos_id_color_secondary')])
+                                    .fontColor([$r('sys.color.icon_secondary')])
                                     .rotate({
                                       angle: !this.editFlag ?
                                         Constants.PP_BUTTON_PAD : Constants.ENCRYPTION_SUCCESS_TRANSLATE
@@ -866,13 +866,13 @@ struct changeEncryption {
                         Row() {
                           Text($r('app.string.Document_valid_until'))
                             .fontSize($r('sys.float.ohos_id_text_size_body2'))
-                            .fontColor($r('sys.color.ohos_id_color_text_primary'))
+                            .fontColor($r('sys.color.font_primary'))
                             .fontWeight(FontWeight.Medium)
                             .textAlign(TextAlign.Start)
                           Text(' :')
                             .fontFamily($r('app.string.typeface'))
                             .fontWeight(FontWeight.Regular)
-                            .fontColor($r('sys.color.ohos_id_color_text_primary'))
+                            .fontColor($r('sys.color.font_primary'))
                             .fontSize($r('sys.float.ohos_id_text_size_body2'))
                             .margin({
                               right: SystemUtils.isRTL() ? Constants.AP_TEXT_PAD_LEFT : Constants.AP_TEXT_PAD_RIGHT,
@@ -880,7 +880,7 @@ struct changeEncryption {
                             })
                           Text(getTime())
                             .fontSize($r('sys.float.ohos_id_text_size_body2'))
-                            .fontColor($r('sys.color.ohos_id_color_text_secondary'))
+                            .fontColor($r('sys.color.font_secondary'))
                             .fontWeight(FontWeight.Regular)
                             .width(Constants.HEADER_COLUMN_WIDTH)
                             .textAlign(TextAlign.Start)
@@ -907,11 +907,11 @@ struct changeEncryption {
 
                 Flex({ direction: FlexDirection.Row }) {
                   Button($r('app.string.unencrypted'), { type: ButtonType.Capsule, stateEffect: true })
-                    .backgroundColor($r('sys.color.ohos_id_color_button_normal'))
+                    .backgroundColor($r('sys.color.comp_background_tertiary'))
                     .systemMaterial(DLPMaterialUtil.getMaterial(MaterialType.BUTTON))
                     .width(Constants.HEADER_TEXT_WIDTH)
                     .controlSize(ControlSize.NORMAL)
-                    .fontColor($r('sys.color.ohos_id_color_text_primary_activated'))
+                    .fontColor($r('sys.color.font_emphasize'))
                     .onClick(async (event) => {
                       AppStorage.setOrCreate('hiOperation', 'Delete_policy');
                       AppStorage.setOrCreate('hiAdvancedSettings', false);
@@ -929,10 +929,10 @@ struct changeEncryption {
                         Constants.ENCRYPTION_PROTECTION_BUTTON_MARGIN : Constants.ADD_STAFF_ITEM_MARGIN_LEFT,
                     })
                   Button($r('app.string.change_encryption'), { type: ButtonType.Capsule, stateEffect: true })
-                    .backgroundColor($r('sys.color.ohos_id_color_button_normal'))
+                    .backgroundColor($r('sys.color.comp_background_tertiary'))
                     .systemMaterial(DLPMaterialUtil.getMaterial(MaterialType.BUTTON))
                     .width(Constants.HEADER_TEXT_WIDTH)
-                    .fontColor($r('sys.color.ohos_id_color_text_primary_activated'))
+                    .fontColor($r('sys.color.font_emphasize'))
                     .controlSize(ControlSize.NORMAL)
                     .onClick(async (event) => {
                       if (this.staffDataArrayReadOnly.length > Constants.ENCRYPTION_ADD_STAFF_LENGTH_MAX ||

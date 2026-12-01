@@ -183,7 +183,7 @@ struct encryptedSharing {
           .width(Constants.SHARE_ASSOCIATION_LIST_WIDTH)
           .height(Constants.SHARE_ASSOCIATION_LIST_HEIGHT)
           .textAlign(TextAlign.Start)
-          .backgroundColor($r('sys.color.ohos_id_color_background'))
+          .backgroundColor($r('sys.color.background_primary'))
         }
         .onClick(() => {
           this.associationItemAction(phone);
@@ -191,7 +191,7 @@ struct encryptedSharing {
       }, (item: string) => item)
     }
     .listDirection(Axis.Vertical)
-    .backgroundColor($r('sys.color.ohos_id_color_background'))
+    .backgroundColor($r('sys.color.background_primary'))
     .width(Constants.SHARE_ASSOCIATION_LIST_WIDTH)
     .height(Constants.SHARE_ASSOCIATION_LIST_HEIGHT)
     .padding({
@@ -774,7 +774,7 @@ struct encryptedSharing {
                   this.beginShareEncrypt();
                 })
                 .border(this.phoneFormatTips ?
-                  { width: Constants.DIALOG_MD_OFFSET, color: $r('sys.color.ohos_id_color_warning') } : { width: 0 })
+                  { width: Constants.DIALOG_MD_OFFSET, color: $r('sys.color.warning') } : { width: 0 })
                 .onChange((value: string) => {
                   HiLog.info(TAG, `input length: ${value.length}`);
                   this.inputValue = value;
@@ -818,7 +818,7 @@ struct encryptedSharing {
               Text(this.phoneFormatTips ?
                 this.credentialCallBackMsg : $r('app.string.Share_Enter_Mobile_Number', this.osVersion))
                 .fontColor(this.phoneFormatTips ?
-                  $r('sys.color.ohos_id_color_warning') : $r('sys.color.ohos_id_color_text_secondary'))
+                  $r('sys.color.warning') : $r('sys.color.font_secondary'))
                 .fontSize($r('sys.float.ohos_id_text_size_body3'))
                 .fontWeight(FontWeight.Regular)
                 .margin({ top: Constants.ENCRYPTION_ADD_STAFF_BORDER_MARGIN_TOP })
@@ -842,7 +842,7 @@ struct encryptedSharing {
 
         Column() {
           Button($r('app.string.Share_Confirms'), { type: ButtonType.Capsule, stateEffect: true })
-            .backgroundColor($r('sys.color.ohos_id_color_text_primary_activated'))
+            .backgroundColor($r('sys.color.font_emphasize'))
             .systemMaterial(DLPMaterialUtil.getMaterial(MaterialType.BUTTON))
             .enabled(this.isConfirmButtonEnabled)
             .width(Constants.SHARE_BUTTON_WIDTH)

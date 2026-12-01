@@ -192,7 +192,7 @@ struct PermissionStatus {
     Text(text)
       .fontSize($r('sys.float.ohos_id_text_size_sub_title3'))
       .fontWeight(FontWeight.Medium)
-      .fontColor($r('sys.color.ohos_id_color_text_secondary'))
+      .fontColor($r('sys.color.font_secondary'))
       .width(Constants.HEADER_COLUMN_WIDTH)
       .constraintSize({ minHeight: Constants.SUB_HEADER_HEIGHT })
   }
@@ -228,7 +228,7 @@ struct PermissionStatus {
               Row() {
                 Text($r('app.string.header_title'))
                   .fontWeight(FontWeight.Bold)
-                  .fontColor($r('sys.color.ohos_id_color_text_primary'))
+                  .fontColor($r('sys.color.font_primary'))
                   .fontSize($r('sys.float.ohos_id_text_size_dialog_tittle'))
                   .width(Constants.HEADER_TEXT_WIDTH)
                   .align(Alignment.Start)
@@ -247,7 +247,7 @@ struct PermissionStatus {
                     Text(this.authPerm === Constants.FOOTER_OPACITY_ONE ?
                       $r('app.string.permission_status_readOnly') : $r('app.string.permission_status_title'))
                       .fontWeight(FontWeight.Regular)
-                      .fontColor($r('sys.color.ohos_id_color_text_secondary'))
+                      .fontColor($r('sys.color.font_secondary'))
                       .fontSize($r('sys.float.ohos_id_text_size_body1'))
                       .width(Constants.HEADER_TEXT_WIDTH)
                       .align(Alignment.Start)
@@ -282,7 +282,7 @@ struct PermissionStatus {
                                 } else {
                                   SymbolGlyph(item.value ? $r('sys.symbol.checkmark') : $r('sys.symbol.multiply'))
                                     .fontSize(`${Constants.PP_IMAGE_WIDTH}vp`)
-                                    .fontColor([$r('sys.color.ohos_id_color_text_primary')])
+                                    .fontColor([$r('sys.color.font_primary')])
                                     .opacity(Constants.ENCRYPTION_STATUS_VALUE_COLOR)
                                 }
                               }
@@ -305,7 +305,7 @@ struct PermissionStatus {
                         Span($r('app.string.apply_for_the_permission', this.accountId))
                       }
                     }
-                    .fontColor($r('sys.color.ohos_id_color_text_secondary'))
+                    .fontColor($r('sys.color.font_secondary'))
                     .fontSize($r('sys.float.ohos_id_text_size_body1'))
                     .align(Alignment.Start)
                     .fontWeight(FontWeight.Regular)
@@ -324,9 +324,9 @@ struct PermissionStatus {
 
               Row() {
                 Button($r('app.string.da_button'), { type: ButtonType.Capsule, stateEffect: true })
-                  .backgroundColor($r('sys.color.ohos_id_color_button_normal'))
+                  .backgroundColor($r('sys.color.comp_background_tertiary'))
                   .systemMaterial(DLPMaterialUtil.getMaterial(MaterialType.BUTTON))
-                  .fontColor($r('sys.color.ohos_id_color_text_primary_activated'))
+                  .fontColor($r('sys.color.font_emphasize'))
                   .width(Constants.ENCRYPTION_PERMISSION_STATUS_WIDTH)
                   .controlSize(ControlSize.NORMAL)
                   .onClick(() => {
