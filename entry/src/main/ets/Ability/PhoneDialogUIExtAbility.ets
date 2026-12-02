@@ -24,7 +24,7 @@ const TAG = 'PhoneDialogUIExtAbility';
 
 export default class PhoneDialogUIExtAbility extends UIExtensionAbility {
   public onGetConfigurationStrategy = (): ConfigurationStrategy => {
-    return { brandColorStrategy: ConfigurationConstant.BrandColorStrategy.BRAND_COLOR_FOLLOW_UEC };
+    return { brandColorStrategy: ConfigurationConstant.BrandColorStrategy.BRAND_COLOR_FOLLOW_SYSTEM };
   }
 
   async onSessionCreate(want: Want, session: UIExtensionContentSession): Promise<void> {
