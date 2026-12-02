@@ -59,7 +59,7 @@ export default class MainAbility extends UIExtensionAbility {
   private connectionNum: number = -1;
 
   public onGetConfigurationStrategy = (): ConfigurationStrategy => {
-    return { brandColorStrategy: ConfigurationConstant.BrandColorStrategy.BRAND_COLOR_FOLLOW_UEC };
+    return { brandColorStrategy: ConfigurationConstant.BrandColorStrategy.BRAND_COLOR_FOLLOW_SYSTEM };
   }
 
   connectDlpFileProcessAbility(want: Want, session: UIExtensionContentSession) {
